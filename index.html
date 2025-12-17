@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>حاسبة السعر</title>
+    <style>
+        body {
+            font-family: Arial;
+            direction: rtl;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 420px;
+            margin: auto;
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        label {
+            font-size: 18px;
+            margin-top: 15px;
+            display: block;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 15px;
+            font-size: 18px;
+            margin-top: 10px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+        }
+
+        .prices {
+            margin-top: 15px;
+        }
+
+        .price-item {
+            background: #f1f1f1;
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            font-size: 17px;
+        }
+
+        .result {
+            margin-top: 25px;
+            background: #e8f5e9;
+            padding: 20px;
+            border-radius: 10px;
+            font-size: 20px;
+            text-align: center;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>حاسبة سعر المنتج</h2>
+
+    <label>أدخل المساحة بالمتر</label>
+    <input type="number" id="area" placeholder="مثال: 36" oninput="calculate()">
+
+    <label>اختر السُمك والسعر</label>
+    <div class="prices">
+        <div class="price-item">
+            <input type="radio" name="price" value="50" onclick="calculate()">
+            600 ميكرون — 50 جنيه
+        </div>
+
+        <div class="price-item">
+            <input type="radio" name="price" value="120" onclick="calculate()">
+            1 ملي — 120 جنيه
+        </div>
+
+        <div class="price-item">
+            <input type="radio" name="price" value="150" onclick="calculate()">
+            1.5 ملي — 150 جنيه
+        </div>
+
+        <div class="price-item">
+            <input type="radio" name="price" value="220" onclick="calculate()">
+            2 ملي — 220 جنيه
+        </div>
+    </div>
+
+    <div class="result" id="result">
+        أدخل المساحة واختر السُمك
+    </div>
+</div>
+
+<script>
+function calculate() {
+    let area = document.getElementById("area").value;
+    let price = document.querySelector('input[name="price"]:checked');
+
+    if (!area || !price) {
+        document.getElementById("result").innerText =
+            "أدخل المساحة واختر السُمك";
+        return;
+    }
+
+    let total = area * price.value;
+
+    document.getElementById("result").innerText =
+        "السعر النهائي: " + total + " جنيه";
+}
+</script>
+
+</body>
+</html>
